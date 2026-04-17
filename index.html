@@ -56,13 +56,6 @@
     letter-spacing: -0.3px;
     color: var(--ink);
   }
-  .header-text p {
-    font-size: 12px;
-    color: var(--slate);
-    margin-top: 2px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
   .header-right {
     margin-left: auto;
     text-align: right;
@@ -89,46 +82,7 @@
     padding: 28px 20px;
     background: rgba(240,235,224,0.35);
   }
-  .student-block {
-    background: white;
-    border: 1px solid var(--gold-light);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 20px;
-    animation: slideIn 0.5s ease;
-  }
-  @keyframes slideIn { from{opacity:0;transform:translateX(-16px)} to{opacity:1;transform:translateX(0)} }
-  .student-block label {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--slate);
-    display: block;
-    margin-bottom: 5px;
-  }
-  .student-block input, .student-block select {
-    width: 100%;
-    border: 1px solid var(--gold-light);
-    background: var(--parchment);
-    border-radius: 6px;
-    padding: 7px 10px;
-    font-size: 13px;
-    font-family: 'DM Sans', sans-serif;
-    color: var(--ink);
-    outline: none;
-    margin-bottom: 12px;
-    transition: border-color 0.2s;
-  }
-  .student-block input:focus, .student-block select:focus {
-    border-color: var(--gold);
-  }
-  .student-block input:last-child, .student-block select:last-child { margin-bottom: 0; }
-
-  .sidebar-divider {
-    height: 1px;
-    background: var(--gold-light);
-    margin: 18px 0;
-  }
+  
   .sidebar-label {
     font-size: 10px;
     text-transform: uppercase;
@@ -572,21 +526,19 @@
     <button class="report-close" onclick="closeReport()">✕</button>
     <div id="reportContent"></div>
     <div class="report-footer">
-      <div class="report-sig" id="sigName">—</div>
+      <div class="report-sig" id="sigName">Evaluator</div>
       <div class="report-sig-line"></div>
-      <div class="report-sig-label">Class Teacher's Signature</div>
+      <div class="report-sig-label">Signature</div>
       <br>
       <button class="btn-print" onclick="window.print()">🖨 Print Report Card</button>
     </div>
   </div>
 </div>
 
-<!-- HEADER -->
 <div class="header">
   <div class="header-seal">🏛️</div>
   <div class="header-text">
     <h1>Democracy Presentation Rater</h1>
-    <p>SSC Social Science · Teacher Evaluation Tool</p>
   </div>
   <div class="header-right">
     <div class="date-badge" id="dateBadge">—</div>
@@ -595,20 +547,7 @@
 
 <div class="layout">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar">
-    <div class="student-block">
-      <label>Student name</label>
-      <input type="text" id="studentName" placeholder="e.g. Arjun Sharma" oninput="updateSummary()">
-      <label>Class / Section</label>
-      <input type="text" id="studentClass" placeholder="e.g. 10 — A">
-      <label>Roll number</label>
-      <input type="text" id="rollNo" placeholder="e.g. 14">
-      <label>Teacher name</label>
-      <input type="text" id="teacherName" placeholder="e.g. Mrs. Gupta" oninput="updateSummary()">
-    </div>
-
-    <div class="sidebar-divider"></div>
     <span class="sidebar-label">Live score</span>
 
     <div class="score-summary">
@@ -618,11 +557,10 @@
       <div class="mini-bars" id="miniBars"></div>
     </div>
 
-    <button class="btn-primary" onclick="generateReport()">📋 Generate Report Card</button>
+    <button class="btn-primary" onclick="generateReport()">Submit</button>
     <button class="btn-secondary" onclick="resetAll()">↺ Reset all ratings</button>
   </aside>
 
-  <!-- MAIN -->
   <main class="main">
     <div class="main-title">Rate the Presentation</div>
     <div class="main-subtitle">Score each criterion below — click a slider or drag to set marks</div>
@@ -772,10 +710,6 @@ function getGrade(total) {
 }
 
 function generateReport() {
-  const name = document.getElementById('studentName').value || 'Student';
-  const cls = document.getElementById('studentClass').value || '—';
-  const roll = document.getElementById('rollNo').value || '—';
-  const teacher = document.getElementById('teacherName').value || 'Class Teacher';
   const total = Object.values(scores).reduce((a,b) => a+b, 0);
   const g = getGrade(total);
   const overall = document.getElementById('overallRemarks').value;
@@ -795,9 +729,7 @@ function generateReport() {
 
   document.getElementById('reportContent').innerHTML = `
     <div class="report-header">
-      <div class="report-school">SSC Social Science — Democracy Presentation</div>
       <div class="report-title">Evaluation Report Card</div>
-      <div class="report-meta">Student: <strong>${name}</strong> &nbsp;·&nbsp; Class: ${cls} &nbsp;·&nbsp; Roll No: ${roll}</div>
       <div class="report-meta" style="margin-top:3px">Date: ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</div>
     </div>
 
@@ -824,7 +756,6 @@ function generateReport() {
     </div>` : ''}
   `;
 
-  document.getElementById('sigName').textContent = teacher;
   document.getElementById('reportOverlay').classList.add('show');
 
   if(total >= 40) spawnConfetti();
